@@ -1,103 +1,293 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     tools:context=".activities.LoginActivity">
 
-    <include
-        layout="@layout/toolbar"
-        android:id="@+id/toolbar_include" />
+    <zorro.dimyon.calleridentity.views.DottedGridBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
     <LinearLayout
-        android:id="@+id/getOtpContainer"
+        android:id="@+id/loginContentRoot"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:visibility="visible"
-        android:layout_marginHorizontal="10dp"
         android:orientation="vertical">
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginHorizontal="16dp"
-            android:background="@drawable/background_input_number_container">
-
-            <com.hbb20.CountryCodePicker
-                android:id="@+id/ccp"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                app:ccp_defaultNameCode="BD"
-                app:ccpDialog_textColor="?attr/textColor"
-                app:ccp_arrowColor="?attr/textColor"
-                app:ccp_contentColor="?attr/textColor"
-                android:padding="5dp"/>
-
-            <EditText
-                android:id="@+id/phoneEditText"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_alignParentEnd="true"
-                android:background="@null"
-                android:layout_toEndOf="@id/ccp"
-                android:hint="Enter phone number"
-                android:inputType="phone"
-                android:minHeight="48dp"
-                tools:ignore="Autofill,HardcodedText,VisualLintTextFieldSize,TextContrastCheck" />
-
-        </RelativeLayout>
-
-        <Button
-            android:id="@+id/getOtpButton"
+        <!-- Floating Glass Header -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="55dp"
-            android:layout_marginHorizontal="16dp"
-            android:text="Get OTP"
-            android:layout_marginTop="15dp"
-            android:textColor="@color/white"
-            tools:ignore="HardcodedText,VisualLintButtonSize" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/verifyOtpContainer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:visibility="gone"
-        android:layout_marginHorizontal="10dp"
-        android:orientation="vertical">
-
-        <EditText
-            android:id="@+id/otpEditText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:paddingHorizontal="15dp"
             android:gravity="center_vertical"
-            android:background="@drawable/background_input_number_container"
-            android:hint="Enter OTP"
-            android:inputType="number"
-            android:minHeight="48dp"
-            tools:ignore="Autofill,HardcodedText,VisualLintTextFieldSize,TextContrastCheck" />
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp">
 
-        <Button
-            android:id="@+id/verifyOtpButton"
+            <ImageButton
+                android:id="@+id/backBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/background_glass_icon_button"
+                android:contentDescription="@string/cd_back"
+                android:padding="12dp"
+                android:src="@drawable/arrow_back_24"
+                app:tint="@color/glass_icon_tint" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="48dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:letterSpacing="-0.02"
+                android:text="@string/login"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp" />
+        </LinearLayout>
+
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="55dp"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="15dp"
-            android:text="Verify"
-            android:textColor="@color/white"
-            tools:ignore="HardcodedText,VisualLintButtonSize" />
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="24dp">
+
+                <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:glassCardVariant="neutral"
+                    app:glassCornerRadius="28dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="22dp"
+                        android:paddingTop="28dp"
+                        android:paddingBottom="26dp">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:contentDescription="@string/cd_app_logo"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_truename_foreground_1796717729978"
+                            app:shapeAppearanceOverlay="@style/RoundedLogoStyle" />
+
+                        <!-- STEP 1: PHONE INPUT -->
+                        <LinearLayout
+                            android:id="@+id/getOtpContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:letterSpacing="-0.03"
+                                android:text="@string/login_hero_title"
+                                android:textColor="@color/text_primary"
+                                android:textSize="22sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="sans-serif"
+                                android:gravity="center"
+                                android:lineSpacingMultiplier="1.25"
+                                android:text="@string/login_hero_subtitle"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13.5sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="56dp"
+                                android:layout_marginTop="22dp"
+                                android:background="@drawable/background_glass_input"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingStart="6dp"
+                                android:paddingEnd="12dp">
+
+                                <com.hbb20.CountryCodePicker
+                                    android:id="@+id/ccp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    app:ccpDialog_textColor="@color/text_primary"
+                                    app:ccp_arrowColor="@color/text_primary"
+                                    app:ccp_contentColor="@color/text_primary"
+                                    app:ccp_defaultNameCode="BD"
+                                    app:ccp_showFlag="true"
+                                    app:ccp_showNameCode="false"
+                                    app:ccp_textSize="14.5sp" />
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="26dp"
+                                    android:layout_marginEnd="10dp"
+                                    android:background="@color/glass_divider" />
+
+                                <EditText
+                                    android:id="@+id/phoneEditText"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@null"
+                                    android:fontFamily="sans-serif"
+                                    android:hint="@string/phone_input_hint"
+                                    android:importantForAutofill="no"
+                                    android:inputType="phone"
+                                    android:maxLines="1"
+                                    android:minHeight="48dp"
+                                    android:textColor="@color/text_primary"
+                                    android:textColorHint="@color/text_hint"
+                                    android:textSize="16sp" />
+                            </LinearLayout>
+
+                            <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                                android:id="@+id/getOtpButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="18dp"
+                                app:glassText="@string/get_otp"
+                                app:glassTint="neutral" />
+                        </LinearLayout>
+
+                        <!-- STEP 2: OTP VERIFICATION -->
+                        <LinearLayout
+                            android:id="@+id/verifyOtpContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:letterSpacing="-0.03"
+                                android:text="@string/verify_hero_title"
+                                android:textColor="@color/text_primary"
+                                android:textSize="22sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="sans-serif"
+                                android:gravity="center"
+                                android:text="@string/verify_hero_subtitle"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13.5sp" />
+
+                            <TextView
+                                android:id="@+id/otpStatusBannerTV"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:background="@drawable/background_glass_chip"
+                                android:fontFamily="sans-serif-medium"
+                                android:gravity="center"
+                                android:paddingHorizontal="14dp"
+                                android:paddingVertical="8dp"
+                                android:textColor="@color/brand_primary"
+                                android:textSize="12.5sp"
+                                android:visibility="gone" />
+
+                            <EditText
+                                android:id="@+id/otpEditText"
+                                android:layout_width="match_parent"
+                                android:layout_height="56dp"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/background_glass_input"
+                                android:fontFamily="sans-serif-medium"
+                                android:gravity="center"
+                                android:hint="@string/otp_input_hint"
+                                android:importantForAutofill="no"
+                                android:inputType="number"
+                                android:letterSpacing="0.18"
+                                android:maxLines="1"
+                                android:minHeight="48dp"
+                                android:paddingHorizontal="16dp"
+                                android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_hint"
+                                android:textSize="19sp" />
+
+                            <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                                android:id="@+id/verifyOtpButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="18dp"
+                                app:glassText="@string/verify_otp"
+                                app:glassTint="neutral" />
+
+                            <TextView
+                                android:id="@+id/changeNumberBtn"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:background="@drawable/background_glass_chip"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="sans-serif-medium"
+                                android:minHeight="40dp"
+                                android:gravity="center"
+                                android:paddingHorizontal="16dp"
+                                android:paddingVertical="8dp"
+                                android:text="@string/change_number"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <!-- Inline Loading Indicator -->
+                        <LinearLayout
+                            android:id="@+id/loginLoadingRow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ProgressBar
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:indeterminateTint="@color/brand_primary" />
+
+                            <TextView
+                                android:id="@+id/loginLoadingText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+            </LinearLayout>
+        </ScrollView>
     </LinearLayout>
-
-</LinearLayout>
+</FrameLayout>

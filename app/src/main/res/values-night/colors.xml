@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Dotted Glass Canvas -->
+    <color name="canvas_bg">#FF141820</color>
+    <color name="canvas_dot">#22FFFFFF</color>
+    <color name="canvas_glow_primary">#381462AD</color>
+    <color name="canvas_glow_secondary">#2B0D8279</color>
+
+    <!-- Dark Mode Text -->
+    <color name="text_primary">#FFF1F4F9</color>
+    <color name="text_secondary">#FFA5AEBE</color>
+    <color name="text_button_glass">#FFF2F5FA</color>
+    <color name="text_hint">#FF7E8799</color>
+    <color name="grey">#FF9BA4B4</color>
+    <color name="light_grey">#FF626A7A</color>
+
+    <!-- Glass Surfaces (Dark) -->
+    <color name="glass_card_fill_start">#26FFFFFF</color>
+    <color name="glass_card_fill_mid">#14FFFFFF</color>
+    <color name="glass_card_fill_end">#22FFFFFF</color>
+    <color name="glass_card_stroke">#4DFFFFFF</color>
+    <color name="glass_card_stroke_subtle">#40000000</color>
+    <color name="glass_input_fill">#1FFFFFFF</color>
+    <color name="glass_chip_fill">#1CFFFFFF</color>
+    <color name="glass_icon_tint">#FFEDF1F7</color>
+    <color name="glass_divider">#22FFFFFF</color>
+</resources>

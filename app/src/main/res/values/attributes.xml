@@ -4,4 +4,27 @@
         <attr name="backgroundColor" format="color" />
         <attr name="textColor" format="color" />
     </declare-styleable>
+
+    <declare-styleable name="LiquidGlassButton">
+        <attr name="glassText" format="string" />
+        <attr name="glassIcon" format="reference" />
+        <attr name="glassTint" format="enum">
+            <enum name="neutral" value="0" />
+            <enum name="primary" value="1" />
+            <enum name="danger" value="2" />
+            <enum name="lightOnDark" value="3" />
+        </attr>
+        <attr name="glassTextSize" format="dimension" />
+        <attr name="glassCompact" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="LiquidGlassCardView">
+        <attr name="glassCornerRadius" format="dimension" />
+        <attr name="glassCardVariant" format="enum">
+            <enum name="neutral" value="0" />
+            <enum name="caller" value="1" />
+            <enum name="spam" value="2" />
+            <enum name="pill" value="3" />
+        </attr>
+    </declare-styleable>
 </resources>

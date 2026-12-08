@@ -23,6 +23,13 @@ public class LoginSaverPrefHelper {
         return preferences.getString("api_key", "");
     }
 
+    public void clearSession() {
+        editor.remove("api_key");
+        editor.putBoolean("is_logged_in", false);
+        editor.remove("otp_request_id");
+        editor.apply();
+    }
+
 //    ----------------------------------------------------------------------------------------------
 
     public void saveCountryNameCode(String countryNameCode) {

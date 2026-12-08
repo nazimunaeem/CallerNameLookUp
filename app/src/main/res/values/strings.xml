@@ -1,53 +1,111 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Caller Identity</string>
+    <string name="app_name">TrueName</string>
     <string name="truecaller_user_agent">Truecaller/14.16.6 (Android;14)</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="title_activity_settings">SettingsActivity</string>
+    <string name="title_activity_settings">Settings</string>
+    <string name="app_description_short">Identify unknown callers and block spam in real time.</string>
+    <string name="app_tagline">Liquid-glass caller ID &amp; spam shield</string>
 
-    <!-- Preference Titles -->
-    <string name="messages_header">Messages</string>
-    <string name="sync_header">Sync</string>
-
-    <!-- Messages Preferences -->
-    <string name="signature_title">Your signature</string>
-    <string name="reply_title">Default reply action</string>
-
-    <!-- Sync Preferences -->
-    <string name="sync_title">Sync email periodically</string>
-    <string name="attachment_title">Download incoming attachments</string>
-    <string name="attachment_summary_on">Automatically download attachments for incoming emails
-    </string>
-    <string name="attachment_summary_off">Only download attachments when manually requested</string>
-    <string name="general_header">General</string>
-    <string name="block_all_spammers_summary_off">Not all spam calls will be blocked</string>
-    <string name="block_all_spammers_summary_on">All spam calls are blocked</string>
-    <string name="block_all_spammers_title">Block all scam calls</string>
-    <string name="block_top_spammers_title">Block high risk spam calls</string>
-    <string name="block_top_spammers_summary_on">Top spam calls are blocked</string>
-    <string name="spam_calls_header">Scam Calls</string>
-    <string name="incoming_calls_header">Incoming Calls</string>
-    <string name="floating_dialog_header">Floating Dialog</string>
-    <string name="block_top_spammers_summary_off">Block top spam calls</string>
-    <string name="floating_window_incoming_title">Popup notification (Incoming calls)</string>
-    <string name="floating_window_incoming_summary_on">Popup notification will be shown for all incoming calls.</string>
-    <string name="floating_window_incoming_summary_off">Popup notification will only appear for incoming calls from unknown numbers not saved in contacts.</string>
-    <string name="floating_window_outgoing_title">Popup notification (Outgoing calls)</string>
-    <string name="floating_window_outgoing_summary_on">A popup notification will appear for outgoing calls to numbers not saved in contacts.</string>
-    <string name="floating_window_outgoing_summary_off">No popup notification will appear for outgoing calls.</string>
-    <string name="floating_window_header">Floating Window</string>
-    <string name="reject_all_incoming_calls_summary_on">All incoming calls will be rejected even from your contact numbers.</string>
-    <string name="reject_all_incoming_calls_summary_off">All incoming calls are allowed.</string>
-    <string name="reject_all_incoming_calls_title">Reject all incoming calls</string>
-    <string name="reject_unknown_incoming_calls_summary_on">All unknown incoming calls will be rejected.</string>
-    <string name="reject_unknown_incoming_calls_summary_off">All calls are allowed.</string>
-    <string name="reject_unknown_incoming_calls_title">Reject unknown calls</string>
+    <!-- Actions & Navigation -->
     <string name="settings">Settings</string>
     <string name="login">Login</string>
-    <string name="search_number">Search number…</string>
+    <string name="login_with_otp">Login with OTP</string>
+    <string name="get_otp">Get OTP</string>
+    <string name="verify_otp">Verify OTP</string>
+    <string name="change_number">Change phone number</string>
+    <string name="search_action">Search</string>
+    <string name="search_number">Enter phone number…</string>
     <string name="search_activity_title">Number Lookup</string>
-    <string name="today_call_logs_header">Today</string>
-    <string name="yesterday_call_logs_header">Yesterday</string>
-    <string name="older_call_logs_header">Older</string>
-    <string name="app_description_short">Caller Identity offers efficient caller ID and spam blocking via Truecaller\'s API.</string>
+    <string name="lookup_section_title">Phone Lookup</string>
+    <string name="lookup_section_subtitle">Search any number to verify caller name and spam status</string>
+    <string name="lookup_loading">Looking up caller details…</string>
+    <string name="lookup_empty_hint">Type a phone number above and tap Search to check caller identity.</string>
+    <string name="lookup_not_found">No name found for this number</string>
+    <string name="recent_searches_title">Recent Searches</string>
+    <string name="clear_recent">Clear</string>
+    <string name="call_action">Call</string>
+    <string name="copy_action">Copy</string>
+    <string name="copied_to_clipboard">Number copied to clipboard</string>
+    <string name="verified_badge">Verified Caller</string>
+    <string name="unknown_badge">Unknown Caller</string>
+    <string name="spam_badge_prefix">SPAM ALERT</string>
+    <string name="spam_score_label">Risk score: %1$d</string>
+    <string name="protection_active">Protection Ready</string>
+    <string name="protection_needs_setup">Setup Required</string>
+    <string name="permission_banner_title">Enable live call screening</string>
+    <string name="permission_banner_body">Grant phone, call screening, and overlay permissions to show glass caller popups during calls.</string>
+    <string name="grant_permissions">Grant Access</string>
+    <string name="status_spam_block">Spam Block</string>
+    <string name="status_call_popup">Call Popup</string>
+    <string name="status_on">On</string>
+    <string name="status_off">Off</string>
+    <string name="preview_popup_title">Call Popup Preview</string>
+    <string name="preview_normal_popup">Caller Popup</string>
+    <string name="preview_spam_popup">Spam Popup</string>
+    <string name="popup_appearance_header">Popup Appearance &amp; Preview</string>
+    <string name="popup_tab_caller">Caller</string>
+    <string name="popup_tab_spam">Spam</string>
+    <string name="popup_bg_color_label">Background Color</string>
+    <string name="popup_text_color_label">Text Color</string>
+    <string name="popup_opacity_label">Glass Opacity</string>
+    <string name="popup_custom_color">Custom</string>
+    <string name="popup_reset_colors">Reset</string>
+    <string name="popup_test_floating">Test Floating Popup</string>
+    <string name="popup_custom_dialog_title_bg">Custom Background Color</string>
+    <string name="popup_custom_dialog_title_text">Custom Text Color</string>
+    <string name="popup_hex_hint">#0E62A0</string>
+    <string name="apply_action">Apply</string>
+    <string name="invalid_hex_toast">Enter a valid hex color like #0E62A0</string>
+    <string name="colors_reset_toast">Popup colors reset to default</string>
+    <string name="cd_color_swatch">Color option %1$s</string>
+    <string name="swipe_to_dismiss_hint">Swipe or tap × to dismiss</string>
+    <string name="incoming_call_label">TrueName • Caller ID</string>
+    <string name="sign_out_title">Sign out</string>
+    <string name="sign_out_summary">Remove saved login session and return to OTP sign-in</string>
+    <string name="sign_out_confirm_title">Sign out of TrueName?</string>
+    <string name="sign_out_confirm_message">You will need to verify with OTP again to look up numbers.</string>
+    <string name="cancel">Cancel</string>
+    <string name="signed_out_toast">Signed out successfully</string>
+    <string name="setup_permissions_title">Manage permissions</string>
+    <string name="setup_permissions_summary">Configure call screening role, overlay window, and battery optimization</string>
+    <string name="account_header">Account &amp; Permissions</string>
+
+    <!-- Login Screen -->
+    <string name="login_hero_title">Sign in with OTP</string>
+    <string name="login_hero_subtitle">Enter your phone number to receive a one-time verification code.</string>
+    <string name="verify_hero_title">Enter verification code</string>
+    <string name="verify_hero_subtitle">Type the OTP code you received to finish signing in.</string>
+    <string name="phone_input_hint">Phone number</string>
+    <string name="otp_input_hint">Enter OTP code</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_clear">Clear text</string>
+    <string name="cd_dismiss">Dismiss popup</string>
+    <string name="cd_caller_avatar">Caller profile photo</string>
+    <string name="cd_app_logo">TrueName logo</string>
+
+    <!-- Settings Preferences -->
+    <string name="general_header">General</string>
+    <string name="block_all_spammers_summary_off">Only high-risk or allowed calls are screened</string>
+    <string name="block_all_spammers_summary_on">All detected spam calls are blocked automatically</string>
+    <string name="block_all_spammers_title">Block all scam calls</string>
+    <string name="block_top_spammers_title">Block high-risk spam calls</string>
+    <string name="block_top_spammers_summary_on">Top reported spam callers are blocked</string>
+    <string name="block_top_spammers_summary_off">Top spam calls are allowed with a warning</string>
+    <string name="spam_calls_header">Scam Calls</string>
+    <string name="incoming_calls_header">Incoming Calls</string>
+    <string name="floating_window_header">Floating Glass Popup</string>
+    <string name="floating_window_incoming_title">Popup for saved contacts</string>
+    <string name="floating_window_incoming_summary_on">Show glass popup for all incoming calls including contacts</string>
+    <string name="floating_window_incoming_summary_off">Show glass popup only for unknown incoming numbers</string>
+    <string name="floating_window_outgoing_title">Popup for outgoing calls</string>
+    <string name="floating_window_outgoing_summary_on">Show glass popup when calling unknown numbers</string>
+    <string name="floating_window_outgoing_summary_off">Disabled for outgoing calls</string>
+    <string name="reject_all_incoming_calls_summary_on">All incoming calls will be rejected, including contacts</string>
+    <string name="reject_all_incoming_calls_summary_off">Incoming calls are allowed</string>
+    <string name="reject_all_incoming_calls_title">Reject all incoming calls</string>
+    <string name="reject_unknown_incoming_calls_summary_on">All unknown incoming calls will be rejected</string>
+    <string name="reject_unknown_incoming_calls_summary_off">Unknown incoming calls are allowed</string>
+    <string name="reject_unknown_incoming_calls_title">Reject unknown calls</string>
 </resources>

@@ -1,6 +1,6 @@
 {
-  "name": "Caller Identity",
-  "description": "Caller ID lookup and spam call blocking app using Truecaller API.",
+  "name": "TrueName",
+  "description": "Caller ID lookup and spam call blocking app with a liquid-glass interface.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

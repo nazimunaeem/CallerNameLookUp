@@ -1,4 +1,4 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/red"/> <!-- Background color -->
-    <corners android:radius="10dp"/> <!-- Radius should be half of the width/height -->
-</shape>
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/background_danger_floating_caller_info" />
+</layer-list>

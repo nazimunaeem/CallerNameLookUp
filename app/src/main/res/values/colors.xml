@@ -3,10 +3,58 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="red_white">#FFE6E4</color>
-    <color name="red">#FF0000</color>
-    <color name="theme_color_dark">#673AB7</color>
-    <color name="theme_color_light">#5C00FF</color>
-    <color name="accent_color_dark">#9861FA</color>
-    <color name="grey">#888888</color>
-    <color name="light_grey">#AFAFAF</color>
+    <color name="red">#FFD32F2F</color>
+
+    <!-- Core Brand Palette -->
+    <color name="brand_navy">#FF121D2F</color>
+    <color name="brand_primary">#FF0E62A8</color>
+    <color name="brand_primary_light">#FF1E82CC</color>
+    <color name="brand_teal">#FF0F8B8D</color>
+    <color name="brand_emerald">#FF10936A</color>
+    <color name="brand_danger">#FFC61F31</color>
+    <color name="brand_danger_deep">#FF8F1220</color>
+
+    <!-- Light Mode Dotted Glass Canvas (inspired by rgba(215,215,215,1)) -->
+    <color name="canvas_bg">#FFD7D7D7</color>
+    <color name="canvas_dot">#26000000</color>
+    <color name="canvas_glow_primary">#281874C2</color>
+    <color name="canvas_glow_secondary">#200F9D8F</color>
+
+    <!-- Light Mode Text -->
+    <color name="text_primary">#FF282C34</color>
+    <color name="text_secondary">#FF575E6B</color>
+    <color name="text_button_glass">#FF323232</color>
+    <color name="text_hint">#FF727986</color>
+    <color name="grey">#FF636A75</color>
+    <color name="light_grey">#FFA3AAB5</color>
+
+    <!-- Glass Surfaces (Light) -->
+    <color name="glass_card_fill_start">#66FFFFFF</color>
+    <color name="glass_card_fill_mid">#42FFFFFF</color>
+    <color name="glass_card_fill_end">#59FFFFFF</color>
+    <color name="glass_card_stroke">#B8FFFFFF</color>
+    <color name="glass_card_stroke_subtle">#24000000</color>
+    <color name="glass_input_fill">#6EFFFFFF</color>
+    <color name="glass_chip_fill">#52FFFFFF</color>
+    <color name="glass_icon_tint">#FF2C313A</color>
+    <color name="glass_divider">#1C000000</color>
+
+    <!-- High-Visibility Colored Glass: Normal / Verified Caller -->
+    <color name="glass_caller_start">#E60B4A7E</color>
+    <color name="glass_caller_mid">#E01168A3</color>
+    <color name="glass_caller_end">#E80D7A8E</color>
+    <color name="glass_caller_rim">#99B8E6FF</color>
+    <color name="glass_caller_badge_bg">#3DFFFFFF</color>
+
+    <!-- High-Visibility Colored Glass: Spam / Danger Caller -->
+    <color name="glass_spam_start">#EB9A1221</color>
+    <color name="glass_spam_mid">#E6C41B2D</color>
+    <color name="glass_spam_end">#EBDC2F3E</color>
+    <color name="glass_spam_rim">#A6FFC4CB</color>
+    <color name="glass_spam_badge_bg">#52000000</color>
+
+    <!-- Legacy aliases kept for compatibility -->
+    <color name="theme_color_light">#FF0E62A8</color>
+    <color name="theme_color_dark">#FF3B9AE1</color>
+    <color name="accent_color_dark">#FF60B6F5</color>
 </resources>

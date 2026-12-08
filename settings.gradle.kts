@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Caller Identity"
+rootProject.name = "TrueName"
 include(":app")

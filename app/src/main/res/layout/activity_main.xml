@@ -1,105 +1,691 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activities.MainActivity">
 
-    <include
-        layout="@layout/toolbar"
-        android:id="@+id/toolbar_include"
+    <!-- Full-bleed dotted grid glass canvas -->
+    <zorro.dimyon.calleridentity.views.DottedGridBackgroundView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"/>
+        android:layout_height="match_parent" />
 
-    <Button
-        android:id="@+id/loginWithOtpBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Login with OTP"
-        android:layout_centerInParent="true"
-        android:visibility="gone"
-        android:textColor="@color/white"
-        tools:ignore="HardcodedText" />
-
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/afterLoginDesignContainer"
+    <!-- Main foreground layout (edge-to-edge insets applied in code) -->
+    <LinearLayout
+        android:id="@+id/contentRoot"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/toolbar_include"
-        android:visibility="visible"
-        android:padding="10dp"
-        android:fillViewport="true">
+        android:orientation="vertical">
 
-        <RelativeLayout
+        <!-- Floating Minimal Glass Header -->
+        <LinearLayout
+            android:id="@+id/topHeaderBar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="10dp">
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:maxWidth="200dp"
-                android:src="@drawable/main_activity_image"
-                android:layout_marginTop="100dp"
-                android:adjustViewBounds="true"
-                android:layout_centerHorizontal="true"
-                android:layout_alignParentTop="true"
-                android:contentDescription="image"
-                tools:ignore="HardcodedText" />
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/cd_app_logo"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_truename_foreground_1796717729978"
+                app:shapeAppearanceOverlay="@style/RoundedLogoStyle" />
 
             <LinearLayout
-                style="?android:attr/buttonBarStyle"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_above="@+id/shortDescriptionTV"
-                android:layout_centerHorizontal="true"
-                android:layout_marginBottom="10dp"
-                android:orientation="horizontal"
-                android:gravity="center">
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/settingBtn"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="SETTINGS"
-                    app:icon="@drawable/settings_24"
-                    app:iconTint="?attr/textColor"
-                    android:textColor="?attr/textColor"
-                    android:layout_marginEnd="10dp"
-                    tools:ignore="HardcodedText" />
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.03"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="21sp" />
 
-                <Button
-                    android:id="@+id/searchBtn"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="SEARCH"
-                    app:icon="@drawable/search_24"
-                    app:iconTint="?attr/textColor"
-                    android:textColor="?attr/textColor"
-                    android:layout_marginStart="10dp"
-                    tools:ignore="HardcodedText" />
+                    android:layout_marginTop="1dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
+                    <View
+                        android:id="@+id/headerStatusDot"
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/background_circle_shape_imageview" />
+
+                    <TextView
+                        android:id="@+id/headerStatusText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/protection_active"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/shortDescriptionTV"
-                style="@style/TextAppearance.AppCompat.Body2"
-                android:layout_width="wrap_content"
+            <ImageButton
+                android:id="@+id/settingBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/background_glass_icon_button"
+                android:contentDescription="@string/cd_settings"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/settings_24"
+                app:tint="@color/glass_icon_tint" />
+        </LinearLayout>
+
+        <!-- LOGGED-OUT VIEW -->
+        <LinearLayout
+            android:id="@+id/loginPromptContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="24dp"
+            android:visibility="gone">
+
+            <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:layout_centerHorizontal="true"
-                android:layout_marginBottom="10dp"
-                android:padding="20dp"
-                android:text="@string/app_description_short"
-                android:textAlignment="center"
-                android:textColor="@color/grey"
-                tools:ignore="TextContrastCheck" />
-        </RelativeLayout>
+                app:glassCardVariant="neutral"
+                app:glassCornerRadius="28dp">
 
-    </androidx.core.widget.NestedScrollView>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="26dp"
+                    android:paddingTop="32dp"
+                    android:paddingBottom="28dp">
 
-</RelativeLayout>
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:contentDescription="@string/cd_app_logo"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_truename_foreground_1796717729978"
+                        app:shapeAppearanceOverlay="@style/RoundedLogoStyle" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="-0.03"
+                        android:text="@string/app_name"
+                        android:textColor="@color/text_primary"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="1.25"
+                        android:text="@string/app_description_short"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14.5sp" />
+
+                    <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                        android:id="@+id/loginWithOtpBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="26dp"
+                        app:glassIcon="@drawable/phone_24"
+                        app:glassText="@string/login_with_otp"
+                        app:glassTint="neutral" />
+                </LinearLayout>
+            </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+        </LinearLayout>
+
+        <!-- LOGGED-IN HOME SCREEN WITH INLINE SEARCH & RESULTS (NO CARTOON) -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/afterLoginDesignContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="28dp"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp">
+
+                <!-- Optional Non-Blocking Permission Banner -->
+                <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                    android:id="@+id/permissionBannerCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="gone"
+                    app:glassCardVariant="neutral"
+                    app:glassCornerRadius="22dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/permission_banner_title"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/permission_banner_body"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12.5sp" />
+
+                        <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                            android:id="@+id/grantPermissionsBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            app:glassCompact="true"
+                            app:glassIcon="@drawable/ic_shield_24"
+                            app:glassText="@string/grant_permissions"
+                            app:glassTint="primary" />
+                    </LinearLayout>
+                </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+
+                <!-- INLINE PHONE LOOKUP GLASS CARD -->
+                <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:glassCardVariant="neutral"
+                    app:glassCornerRadius="26dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:letterSpacing="-0.02"
+                            android:text="@string/lookup_section_title"
+                            android:textColor="@color/text_primary"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/lookup_section_subtitle"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+
+                        <!-- Frosted Input Box with BD (+880) Default Country Picker -->
+                        <LinearLayout
+                            android:id="@+id/inputBoxContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/background_glass_input"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="4dp">
+
+                            <com.hbb20.CountryCodePicker
+                                android:id="@+id/homeCcp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center_vertical"
+                                app:ccpDialog_textColor="@color/text_primary"
+                                app:ccp_arrowColor="@color/text_primary"
+                                app:ccp_contentColor="@color/text_primary"
+                                app:ccp_defaultNameCode="BD"
+                                app:ccp_showFlag="true"
+                                app:ccp_showNameCode="false"
+                                app:ccp_textSize="14.5sp" />
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="26dp"
+                                android:layout_marginEnd="10dp"
+                                android:background="@color/glass_divider" />
+
+                            <EditText
+                                android:id="@+id/inputPhoneNumberET"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:fontFamily="sans-serif"
+                                android:hint="@string/search_number"
+                                android:imeOptions="actionSearch"
+                                android:importantForAutofill="no"
+                                android:inputType="phone"
+                                android:maxLines="1"
+                                android:minHeight="48dp"
+                                android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_hint"
+                                android:textSize="16sp" />
+
+                            <ImageButton
+                                android:id="@+id/clearBtn"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/round_transparent_ripple_button"
+                                android:contentDescription="@string/cd_clear"
+                                android:padding="12dp"
+                                android:src="@drawable/clear_24"
+                                android:visibility="gone"
+                                app:tint="@color/text_secondary" />
+                        </LinearLayout>
+
+                        <!-- Signature Liquid Glass Search Pill Button -->
+                        <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                            android:id="@+id/searchBtn"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            app:glassIcon="@drawable/search_24"
+                            app:glassText="@string/search_action"
+                            app:glassTint="neutral" />
+                    </LinearLayout>
+                </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+
+                <!-- INLINE LOADING GLASS CARD -->
+                <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                    android:id="@+id/lookupLoadingCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone"
+                    app:glassCardVariant="neutral"
+                    app:glassCornerRadius="24dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:padding="24dp">
+
+                        <ProgressBar
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:indeterminateTint="@color/brand_primary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/lookup_loading"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp" />
+                    </LinearLayout>
+                </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+
+                <!-- INLINE COLORED GLASS RESULT CARD -->
+                <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                    android:id="@+id/numberInfoCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone"
+                    app:glassCardVariant="caller"
+                    app:glassCornerRadius="26dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <!-- Top badge + dismiss -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/resultBadgeTV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/background_glass_badge_light"
+                                android:fontFamily="sans-serif-medium"
+                                android:letterSpacing="0.02"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="5dp"
+                                android:text="@string/verified_badge"
+                                android:textColor="@color/white"
+                                android:textSize="11.5sp" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <ImageButton
+                                android:id="@+id/dismissResultBtn"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/background_glass_close_on_color"
+                                android:contentDescription="@string/cd_dismiss"
+                                android:padding="8dp"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/clear_24"
+                                app:tint="@color/white" />
+                        </LinearLayout>
+
+                        <!-- Avatar + Caller Details -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.imageview.ShapeableImageView
+                                android:id="@+id/callerProfileIV"
+                                android:layout_width="62dp"
+                                android:layout_height="62dp"
+                                android:background="#33FFFFFF"
+                                android:contentDescription="@string/cd_caller_avatar"
+                                android:padding="2dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/verified_user_24"
+                                app:shapeAppearanceOverlay="@style/CircleImageViewStyle"
+                                app:strokeColor="#AAFFFFFF"
+                                app:strokeWidth="1.5dp" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/callerNameTV"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:letterSpacing="-0.02"
+                                    android:maxLines="2"
+                                    android:shadowColor="#55000000"
+                                    android:shadowDy="2"
+                                    android:shadowRadius="4"
+                                    android:textColor="@color/white"
+                                    android:textSize="22sp" />
+
+                                <TextView
+                                    android:id="@+id/phoneNumberTV"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:fontFamily="sans-serif"
+                                    android:textColor="#E8FFFFFF"
+                                    android:textSize="14.5sp" />
+
+                                <TextView
+                                    android:id="@+id/callerLocationTV"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="sans-serif"
+                                    android:textColor="#CCFFFFFF"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/spamScoreTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/background_glass_badge_spam"
+                            android:fontFamily="sans-serif-medium"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="5dp"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+
+                        <!-- Call & Copy Glass Pill Buttons -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:orientation="horizontal">
+
+                            <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                                android:id="@+id/resultCallBtn"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                app:glassCompact="true"
+                                app:glassIcon="@drawable/phone_24"
+                                app:glassText="@string/call_action"
+                                app:glassTint="lightOnDark" />
+
+                            <zorro.dimyon.calleridentity.views.LiquidGlassButton
+                                android:id="@+id/resultCopyBtn"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                app:glassCompact="true"
+                                app:glassIcon="@drawable/ic_copy_24"
+                                app:glassText="@string/copy_action"
+                                app:glassTint="lightOnDark" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+
+                <!-- QUIET EMPTY HINT -->
+                <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                    android:id="@+id/lookupEmptyCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    app:glassCardVariant="neutral"
+                    app:glassCornerRadius="22dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="16dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_shield_24"
+                            app:tint="@color/brand_primary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif"
+                            android:lineSpacingMultiplier="1.2"
+                            android:text="@string/lookup_empty_hint"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+
+                <!-- RECENT SEARCHES -->
+                <LinearLayout
+                    android:id="@+id/recentSearchesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="4dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/recent_searches_title"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp" />
+
+                        <TextView
+                            android:id="@+id/clearRecentBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/background_glass_chip"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="sans-serif-medium"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="5dp"
+                            android:text="@string/clear_recent"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/recentSearchesList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- PROTECTION STATUS STRIP -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                        android:id="@+id/spamStatusTile"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:glassCardVariant="neutral"
+                        app:glassCornerRadius="20dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="@string/status_spam_block"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/spamStatusValueTV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="@string/status_off"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+                    </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+
+                    <zorro.dimyon.calleridentity.views.LiquidGlassCardView
+                        android:id="@+id/popupStatusTile"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:glassCardVariant="neutral"
+                        app:glassCornerRadius="20dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="@string/status_call_popup"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/popupStatusValueTV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="@string/status_on"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+                    </zorro.dimyon.calleridentity.views.LiquidGlassCardView>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

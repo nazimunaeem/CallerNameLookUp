@@ -1,58 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
 <zorro.dimyon.calleridentity.helpers.SwipeDismissLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/background_normal_floating_caller_info"
-    tools:ignore="HardcodedText"
     android:id="@+id/floatingCallerInfoMainLayout"
-    android:padding="15dp">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/background_normal_floating_caller_info"
+    android:elevation="16dp"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/callerProfileIV"
-        android:layout_width="50dp"
-        android:layout_height="wrap_content"
-        android:contentDescription="Profile DP"
-        android:src="@drawable/verified_user_24"
-        android:background="@color/white"
-        app:shapeAppearanceOverlay="@style/CircleImageViewStyle"
-        android:adjustViewBounds="true"
-        android:layout_alignParentStart="true"
-        android:layout_centerVertical="true"/>
-
+    <!-- Top Brand & Badge Row -->
     <LinearLayout
+        android:id="@+id/popupHeaderRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@string/cd_app_logo"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_truename_foreground_1796717729978"
+            app:shapeAppearanceOverlay="@style/RoundedLogoStyle" />
+
+        <TextView
+            android:id="@+id/popupBrandLabelTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/incoming_call_label"
+            android:textColor="#D9FFFFFF"
+            android:textSize="11.5sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/popupBadgeTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/background_glass_badge_light"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3.5dp"
+            android:text="@string/verified_badge"
+            android:textColor="@color/white"
+            android:textSize="10.5sp" />
+
+        <ImageButton
+            android:id="@+id/popupCloseBtn"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/background_glass_close_on_color"
+            android:contentDescription="@string/cd_dismiss"
+            android:padding="7dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/clear_24"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <!-- Main Caller Info Row -->
+    <LinearLayout
+        android:id="@+id/popupBodyRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/popupHeaderRow"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/callerProfileIV"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="#33FFFFFF"
+            android:contentDescription="@string/cd_caller_avatar"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/verified_user_24"
+            app:shapeAppearanceOverlay="@style/CircleImageViewStyle"
+            app:strokeColor="#CCFFFFFF"
+            app:strokeWidth="1.5dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/callerNameTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.02"
+                android:maxLines="2"
+                android:shadowColor="#66000000"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:textColor="@color/white"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/callerNumberTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:textColor="#EBFFFFFF"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/callerAddressTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:textColor="#CCFFFFFF"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Subtle Dismiss Hint -->
+    <TextView
+        android:id="@+id/popupDismissHintTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_toEndOf="@+id/callerProfileIV"
-        android:paddingHorizontal="15dp"
-        android:gravity="center_vertical"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/callerNameTV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Benojir Sultana"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:shadowColor="@color/black"
-            android:textAlignment="textStart"
-            android:textSize="20sp"
-            android:maxLines="2" />
-
-        <TextView
-            android:id="@+id/callerAddressTV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Ahmedabad, India"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            tools:ignore="TextContrastCheck" />
-
-    </LinearLayout>
+        android:layout_below="@id/popupBodyRow"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:fontFamily="sans-serif"
+        android:text="@string/swipe_to_dismiss_hint"
+        android:textColor="#99FFFFFF"
+        android:textSize="11sp" />
 
 </zorro.dimyon.calleridentity.helpers.SwipeDismissLayout>
