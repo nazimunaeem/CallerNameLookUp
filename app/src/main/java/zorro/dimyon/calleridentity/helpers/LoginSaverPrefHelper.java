@@ -31,7 +31,7 @@ public class LoginSaverPrefHelper {
     }
 
     public String getCountryNameCode() {
-        return preferences.getString("country_name_code", "IN");
+        return preferences.getString("country_name_code", "BD");
     }
 
 //    ----------------------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ public class LoginSaverPrefHelper {
     }
 
     public int getDialingCode() {
-        return preferences.getInt("dialing_code", 91);
+        return preferences.getInt("dialing_code", 880);
     }
 
 //    ----------------------------------------------------------------------------------------------

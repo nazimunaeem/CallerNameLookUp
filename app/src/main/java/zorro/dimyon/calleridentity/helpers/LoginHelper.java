@@ -47,6 +47,10 @@ public class LoginHelper {
                             data.put("dialingCode", dialingCode);
                             data.put("phoneNumber", justNumber);
                             data.put("requestId", requestId);
+                            data.put("status", status);
+                            data.put("method", responseObject.optString("method", ""));
+                            data.put("message", responseObject.optString("message", ""));
+                            data.put("parsedPhoneNumber", responseObject.optString("parsedPhoneNumber", ""));
 
                             listener.onSuccess(data);
                         } else {
@@ -78,6 +82,8 @@ public class LoginHelper {
                                 }
                             }
                         }
+                    } else {
+                        listener.onFailure("Unexpected response: " + responseObject);
                     }
                 } catch (JSONException e) {
                     Log.e(TAG, "Send OTP onSuccess: ", e);
@@ -88,7 +94,7 @@ public class LoginHelper {
             @Override
             public void onFailure(String errorMessage) {
                 Log.d(TAG, "Send OTP onFailure: " + errorMessage);
-                listener.onFailure("Try again 1 hour later.");
+                listener.onFailure(errorMessage != null && !errorMessage.isEmpty() ? errorMessage : "Failed to send OTP. Please try again.");
             }
         });
     }
@@ -124,6 +130,10 @@ public class LoginHelper {
                                         listener.onComplete(false, "Installation ID not found.\n\n" + responseObject);
                                     }
                                 }
+                            } else if (responseObject.has("installationId")) {
+                                listener.onComplete(true, responseObject.getString("installationId"));
+                            } else {
+                                listener.onComplete(false, "Installation ID not found.\n\n" + responseObject);
                             }
                         } else if (status == 11 || status == 40101) {
                             listener.onComplete(false, "Invalid OTP");
@@ -163,6 +173,8 @@ public class LoginHelper {
                         } else {
                             listener.onComplete(false, "Failed to verify OTP \n\n" + responseObject);
                         }
+                    } else {
+                        listener.onComplete(false, "Unexpected response: " + responseObject);
                     }
                 } catch (JSONException e) {
                     Log.e(TAG, "Verify OTP onSuccess: ", e);

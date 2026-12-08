@@ -53,7 +53,7 @@ public class LoginActivity extends AppCompatActivity {
             int dialingCode = Integer.parseInt(binding.ccp.getSelectedCountryCode());
             String countryNameCode = binding.ccp.getSelectedCountryNameCode();
             String fullPhoneNumber = binding.ccp.getFullNumberWithPlus();
-            String justNumber = binding.phoneEditText.getText().toString().replaceAll("\\s", "");
+            String justNumber = binding.phoneEditText.getText().toString().replaceAll("\\D", "");
 
             if (isValidPhoneNumber(fullPhoneNumber)) {
 
@@ -68,9 +68,6 @@ public class LoginActivity extends AppCompatActivity {
                     @Override
                     public void onSuccess(JSONObject data) {
                         pd.dismiss();
-                        binding.getOtpContainer.setVisibility(View.GONE);
-                        binding.verifyOtpContainer.setVisibility(View.VISIBLE);
-                        Toast.makeText(LoginActivity.this, "OTP sent successfully!", Toast.LENGTH_SHORT).show();
 
                         if (data.has("alreadyLoggedIn")) {
                             Toast.makeText(getApplicationContext(), "Logged in successfully!", Toast.LENGTH_SHORT).show();
@@ -78,6 +75,26 @@ public class LoginActivity extends AppCompatActivity {
                             finish();
                             return;
                         }
+
+                        binding.getOtpContainer.setVisibility(View.GONE);
+                        binding.verifyOtpContainer.setVisibility(View.VISIBLE);
+
+                        String method = data.optString("method", "");
+                        String serverMsg = data.optString("message", "");
+                        String parsedNum = data.optString("parsedPhoneNumber", "");
+                        StringBuilder info = new StringBuilder();
+                        if (!serverMsg.isEmpty()) {
+                            info.append(serverMsg);
+                        } else {
+                            info.append("OTP request accepted (status ").append(data.optInt("status")).append(")");
+                        }
+                        if (!method.isEmpty()) {
+                            info.append(" via ").append(method);
+                        }
+                        if (!parsedNum.isEmpty()) {
+                            info.append(" to ").append(parsedNum);
+                        }
+                        Toast.makeText(LoginActivity.this, info.toString(), Toast.LENGTH_LONG).show();
 
                         String requestId = data.optString("requestId");
                         loginSaverPrefHelper.saveOTPRequestId(requestId);

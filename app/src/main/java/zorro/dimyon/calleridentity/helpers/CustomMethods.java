@@ -110,7 +110,8 @@ public class CustomMethods {
             if (capabilities != null) {
                 return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
                         (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-                                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR));
+                                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
+                                capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET));
             }
         }
 
@@ -133,7 +134,7 @@ public class CustomMethods {
 
         // If regionCode is null or empty, the country code is invalid
         if (regionCode == null || regionCode.isEmpty()) {
-            return "IN"; // Handle invalid input appropriately
+            return "BD"; // Handle invalid input appropriately
         }
 
         return regionCode; // Return the country ISO code (e.g., "IN", "US")
@@ -171,11 +172,15 @@ public class CustomMethods {
     // Method to get the country ISO code from the TelephonyManager
     private static String getCountryIso(Context context) {
         TelephonyManager tm = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
-        String countryIso = tm.getNetworkCountryIso().toUpperCase();
+        String countryIso = tm != null ? tm.getNetworkCountryIso().toUpperCase() : "";
 
-        if (countryIso.isEmpty()) {
+        if (countryIso.isEmpty() && tm != null) {
             // Fallback to the SIM country if the network country is not available
             countryIso = tm.getSimCountryIso().toUpperCase();
+        }
+
+        if (countryIso.isEmpty()) {
+            return "BD";
         }
 
         return countryIso;

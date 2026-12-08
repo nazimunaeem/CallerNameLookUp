@@ -18,9 +18,11 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import zorro.dimyon.calleridentity.BuildConfig;
 
 public class VerifyOTPHelper {
     private static final String TAG = "MADARA";
+    private static final String CLIENT_SECRET_PLACEHOLDER = "your_truecaller_client_secret_here";
     private final JSONObject data;
 
     public interface OnDataRetrievedListener {
@@ -34,6 +36,12 @@ public class VerifyOTPHelper {
     }
 
     public void verifyOTP(OnDataRetrievedListener listener) {
+        String clientSecret = BuildConfig.TRUECALLER_CLIENT_SECRET;
+        if (clientSecret == null || clientSecret.trim().isEmpty() || CLIENT_SECRET_PLACEHOLDER.equals(clientSecret.trim())) {
+            new Handler(Looper.getMainLooper()).post(() ->
+                    listener.onFailure("TRUECALLER_CLIENT_SECRET is not set. Add it in the AI Studio Secrets panel and rebuild."));
+            return;
+        }
 
         try {
             String POST_URL = "https://account-asia-south1.truecaller.com/v1/verifyOnboardingOtp";
@@ -47,7 +55,7 @@ public class VerifyOTPHelper {
                     .addHeader("content-type", "application/json; charset=UTF-8")
                     .addHeader("accept-encoding", "gzip")
                     .addHeader("user-agent", "Truecaller/11.75.5 (Android;10)")
-                    .addHeader("clientsecret", "lvc22mp3l1sfv6ujg83rd17btt")
+                    .addHeader("clientsecret", clientSecret.trim())
                     .build();
             OkHttpClient client = new OkHttpClient();
 
@@ -61,7 +69,9 @@ public class VerifyOTPHelper {
 
                             String errorBody;
 
-                            if (responseBodyBytes != null && CustomMethods.isGzipEncoded(responseBodyBytes)) {
+                            if (responseBodyBytes == null) {
+                                errorBody = "No error body";
+                            } else if (CustomMethods.isGzipEncoded(responseBodyBytes)) {
                                 errorBody = CustomMethods.decompressGzip(responseBodyBytes);
                             } else {
                                 errorBody = new String(responseBodyBytes);
@@ -113,6 +123,13 @@ public class VerifyOTPHelper {
 //    ----------------------------------------------------------------------------------------------
 
     public void completeOnboarding(JSONObject data, OnDataRetrievedListener listener) {
+        String clientSecret = BuildConfig.TRUECALLER_CLIENT_SECRET;
+        if (clientSecret == null || clientSecret.trim().isEmpty() || CLIENT_SECRET_PLACEHOLDER.equals(clientSecret.trim())) {
+            new Handler(Looper.getMainLooper()).post(() ->
+                    listener.onFailure("TRUECALLER_CLIENT_SECRET is not set. Add it in the AI Studio Secrets panel and rebuild."));
+            return;
+        }
+
         try {
             String POST_URL = "https://account-noneu.truecaller.com/v1/completeOnboarding";
             MediaType JSON = MediaType.get("application/json; charset=UTF-8");
@@ -125,7 +142,7 @@ public class VerifyOTPHelper {
                     .addHeader("content-type", "application/json; charset=UTF-8")
                     .addHeader("accept-encoding", "gzip")
                     .addHeader("user-agent", "Truecaller/11.75.5 (Android;10)")
-                    .addHeader("clientsecret", "lvc22mp3l1sfv6ujg83rd17btt")
+                    .addHeader("clientsecret", clientSecret.trim())
                     .build();
 
             OkHttpClient client = new OkHttpClient();
@@ -134,7 +151,7 @@ public class VerifyOTPHelper {
                 @Override
                 public void onFailure(@NonNull Call call, @NonNull IOException e) {
                     Log.e(TAG, "onFailure: ", e);
-                    listener.onFailure("An error occurred: " + e.getMessage());
+                    new Handler(Looper.getMainLooper()).post(() -> listener.onFailure("An error occurred: " + e.getMessage()));
                 }
 
                 @Override
@@ -147,7 +164,9 @@ public class VerifyOTPHelper {
 
                             String errorBody;
 
-                            if (responseBodyBytes != null && CustomMethods.isGzipEncoded(responseBodyBytes)) {
+                            if (responseBodyBytes == null) {
+                                errorBody = "No error body";
+                            } else if (CustomMethods.isGzipEncoded(responseBodyBytes)) {
                                 errorBody = CustomMethods.decompressGzip(responseBodyBytes);
                             } else {
                                 errorBody = new String(responseBodyBytes);
@@ -187,7 +206,7 @@ public class VerifyOTPHelper {
 
         } catch (Exception e) {
             Log.e(TAG, "completeOnboarding: ", e);
-            listener.onFailure("An error occurred: " + e.getMessage());
+            new Handler(Looper.getMainLooper()).post(() -> listener.onFailure("An error occurred: " + e.getMessage()));
         }
     }
 }

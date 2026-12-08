@@ -73,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
         LoginSaverPrefHelper loginPrefHelper = new LoginSaverPrefHelper(this);
 
         if (loginPrefHelper.getApiKey().isEmpty()) {
+            isUserLoggedIn = false;
             binding.loginWithOtpBtn.setVisibility(View.VISIBLE);
             binding.afterLoginDesignContainer.setVisibility(View.GONE);
         } else {
@@ -80,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
             binding.loginWithOtpBtn.setVisibility(View.GONE);
             binding.afterLoginDesignContainer.setVisibility(View.VISIBLE);
         }
+        invalidateOptionsMenu();
     }
 
     /**********************************************************************************************/

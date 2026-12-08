@@ -21,8 +21,10 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import zorro.dimyon.calleridentity.BuildConfig;
 
 public class SendOTPHelper {
+    private static final String CLIENT_SECRET_PLACEHOLDER = "your_truecaller_client_secret_here";
     private final Context context;
     private final String phoneNumber;
     private final String countryCode;
@@ -42,6 +44,12 @@ public class SendOTPHelper {
     }
 
     public void sendOTP(OnDataRetrievedListener listener) {
+        String clientSecret = BuildConfig.TRUECALLER_CLIENT_SECRET;
+        if (clientSecret == null || clientSecret.trim().isEmpty() || CLIENT_SECRET_PLACEHOLDER.equals(clientSecret.trim())) {
+            new Handler(Looper.getMainLooper()).post(() ->
+                    listener.onFailure("TRUECALLER_CLIENT_SECRET is not set. Add it in the AI Studio Secrets panel and rebuild."));
+            return;
+        }
 
         try {
             JSONObject data = new JSONObject();
@@ -85,7 +93,7 @@ public class SendOTPHelper {
                     .addHeader("content-type", "application/json; charset=UTF-8")
                     .addHeader("accept-encoding", "gzip")
                     .addHeader("user-agent", "Truecaller/11.75.5 (Android;10)")
-                    .addHeader("clientsecret", "lvc22mp3l1sfv6ujg83rd17btt")
+                    .addHeader("clientsecret", clientSecret.trim())
                     .build();
 
             OkHttpClient client = new OkHttpClient();
@@ -96,8 +104,17 @@ public class SendOTPHelper {
                     if (!response.isSuccessful()) {
                         try {
                             ResponseBody responseBody = response.body();
-                            String errorBody = responseBody != null ? responseBody.string() : "No error body";
-                            new Handler(Looper.getMainLooper()).post(() -> listener.onFailure("HTTP error: " + response.code() + " - " + errorBody));
+                            byte[] errorBytes = responseBody != null ? responseBody.bytes() : null;
+                            String errorBody;
+                            if (errorBytes == null) {
+                                errorBody = "No error body";
+                            } else if (CustomMethods.isGzipEncoded(errorBytes)) {
+                                errorBody = CustomMethods.decompressGzip(errorBytes);
+                            } else {
+                                errorBody = new String(errorBytes);
+                            }
+                            String finalErrorBody = errorBody;
+                            new Handler(Looper.getMainLooper()).post(() -> listener.onFailure("HTTP error: " + response.code() + " - " + finalErrorBody));
                         } catch (Exception e) {
                             new Handler(Looper.getMainLooper()).post(() -> listener.onFailure("An error occurred: " + e.getMessage()));
                         }

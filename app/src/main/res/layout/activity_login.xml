@@ -32,6 +32,7 @@
                 android:layout_height="match_parent"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
+                app:ccp_defaultNameCode="BD"
                 app:ccpDialog_textColor="?attr/textColor"
                 app:ccp_arrowColor="?attr/textColor"
                 app:ccp_contentColor="?attr/textColor"
